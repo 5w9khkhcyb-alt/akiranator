@@ -1,15 +1,20 @@
-# Akiranator Work Edition
-Mobile-first static web app. Upload all files to a public GitHub repository and import into Vercel to publish.
+アキラネーター心理分析版
 
-## Files
-- index.html: game UI, adaptive follow-up questions, analysis and share/export
-- genie_animated.gif: six-frame animated genie artwork based on the selected Akiranator visual
-- manifest.webmanifest / sw.js: PWA install and offline cache
+GitHub Pages の既存リポジトリのルートに、このフォルダ内のファイルをすべてアップロードして既存ファイルを置き換えてください。
 
-## Privacy
-Answers are processed in the browser only. No backend, database, analytics, or automatic upload. The participant reviews the report and chooses whether to share it.
+必要ファイル:
+- index.html
+- manifest.webmanifest
+- sw.js
+- idle.png / ask.png / think.png / listen.png / guess.png / win.png
 
-## Notes
-- The selected full-screen visual is a six-frame looping GIF with subtle expression changes, plus CSS float/tilt effects. It is still a stylized image animation rather than full 3D or live lip-sync.
-- Speech uses the browser's Japanese speech synthesis when available. Background music and answer tones are generated locally with Web Audio; tap the music button to start due to mobile browser autoplay restrictions.
-- The report's numerical bars are illustrative response-pattern indicators, not validated psychometric scores or diagnoses. Use the report for a collaborative development conversation, not employment decisions.
+主な仕様:
+- 5択回答（はい／たぶんそう／わからない／たぶん違う／いいえ）
+- 8つの心理領域を回答に応じて適応的に掘り下げる質問選択
+- 40問以上を基本に、回答状況により最大64問
+- 心理分析レポート、強み・注意点・動機仮説・確信度と別解釈
+- 状態別の魔神画像、端末内蔵日本語音声、BGM・効果音
+
+音声とBGMはiPhoneの自動再生制限のため、最初のユーザー操作後に有効になります。端末の日本語音声設定により声質は変わります。
+
+これは自己理解を目的としたエンターテインメントで、医学的診断や採用・人事評価には使えません。
