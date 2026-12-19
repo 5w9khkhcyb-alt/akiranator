@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24102f"><meta name="description" content="魔人と一緒に仕事のスタイルを深掘りする自己分析ゲーム。">
+<link rel="manifest" href="manifest.webmanifest"><title>Akiranator — Work Edition</title>
+<style>
+:root{--night:#1b0d2b;--purple:#481b61;--gold:#e9ae43;--gold2:#ffdc83;--cream:#fff0d8;--ink:#3d2130;--muted:#e4cde8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#100817;color:white;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+body{background:radial-gradient(ellipse at 50% 0%,#67317c 0,#2a123e 40%,#100817 100%);overflow-x:hidden}
+button{font:inherit;cursor:pointer}.app{width:min(100%,650px);min-height:100svh;margin:auto;position:relative;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);overflow:hidden}
+.top{height:42px;display:flex;align-items:center;justify-content:flex-end;position:relative;z-index:5}.logo{display:none}.logo-unused{font-family:Georgia,serif;font-weight:bold;font-size:clamp(25px,7vw,38px);color:#ffcf67;text-shadow:0 2px 0 #8d4c14,0 0 18px #ffca5c88}.logo small{display:block;font:700 10px system-ui;letter-spacing:3px;text-align:center;color:#ffe0a2}.sound{display:flex;gap:8px}.round{width:40px;height:40px;border-radius:50%;border:1px solid #ffce72;background:#39144d;color:#ffe2a1;font-size:18px;box-shadow:0 0 15px #f8bc5b55}
+.scene{height:auto;aspect-ratio:2/3;width:100%;max-height:68svh;position:relative;display:flex;justify-content:center;align-items:stretch;margin-top:0;overflow:hidden;border-radius:18px}
+.moon{display:none;position:absolute;left:5%;top:9%;font-size:48px;color:#ffb7df;text-shadow:0 0 20px #f8a5e6}.star{display:none;position:absolute;color:#ffe4a3;animation:twinkle 2s infinite alternate}.star.s1{left:22%;top:20%}.star.s2{right:12%;top:13%;animation-delay:.8s}.star.s3{right:24%;top:44%;animation-delay:1.3s}
+.genie-wrap{height:100%;width:100%;display:flex;justify-content:center;align-items:center;position:relative;z-index:2;animation:float 3.6s ease-in-out infinite}
+.genie{width:100%;height:100%;max-height:none;max-width:none;object-fit:cover;mix-blend-mode:normal;border-radius:0;mask-image:none;animation:tilt 6s ease-in-out infinite;transform-origin:50% 85%}
+.smoke{display:none;position:absolute;width:95%;height:30%;bottom:0;border-radius:50%;background:radial-gradient(ellipse,#d37aff44,transparent 70%);filter:blur(14px);animation:smoke 4s ease-in-out infinite}
+.speech{display:none;position:absolute;right:2%;top:20%;max-width:43%;background:#fff0d8;color:#42233b;border:2px solid #e6b75f;border-radius:22px;padding:10px 12px;font-weight:800;font-size:clamp(11px,2.8vw,15px);line-height:1.5;box-shadow:0 0 20px #ffce7744;z-index:4;animation:bubble 4s ease-in-out infinite}
+.speech:after{content:"";position:absolute;left:-10px;bottom:18px;width:16px;height:16px;background:#fff0d8;border-left:2px solid #e6b75f;border-bottom:2px solid #e6b75f;transform:rotate(45deg)}
+.panel{position:relative;z-index:4;margin-top:-2px;background:linear-gradient(180deg,#fff5e6,#f5dcb9);color:var(--ink);border:4px double #d99a35;border-radius:24px;padding:14px 15px 16px;box-shadow:0 0 0 3px #5a2a56,0 10px 30px #08030b88;text-align:center}
+.progressline{height:5px;background:#e6c9a2;border-radius:10px;overflow:hidden;margin:2px 0 11px}.progressline i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a45bc4,#f3b94c);transition:width .3s}
+.qcount{font-size:11px;letter-spacing:2px;color:#98672f;font-weight:900}.question{font-family:serif;font-weight:900;font-size:clamp(19px,5vw,26px);line-height:1.45;margin:8px 0 5px}.context{font-size:12px;line-height:1.6;color:#795b60;min-height:18px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 4px 0}.answer{min-height:52px;border:2px solid #ffe5a1;border-radius:15px;background:linear-gradient(180deg,#ffd76a,#e9a52c);color:#42263a;font-weight:900;font-size:15px;text-shadow:0 1px #fff8;box-shadow:0 4px 0 #9e5c19,0 0 10px #ffcc5c44;transition:transform .12s,filter .12s}.answer:active{transform:translateY(3px);box-shadow:0 1px 0 #9e5c19}.answer:nth-child(3){grid-column:1}.answer:nth-child(4){grid-column:2}.answer:last-child:nth-child(5){grid-column:1/3;width:65%;justify-self:center}
+.bottomnote{text-align:center;font-size:10px;color:#d6b6df;margin:14px 0 20px;letter-spacing:1px}
+.screen{position:absolute;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 20%,#633076,#1c0d2b 70%);padding:24px 18px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.screen.hidden{display:none}.introtitle{font: bold clamp(34px,10vw,58px) Georgia,serif;color:#ffcf67;text-align:center;text-shadow:0 3px #8e4a1b,0 0 22px #ffc65a66}.sub{text-align:center;letter-spacing:3px;color:#ffe3ad;font-size:11px;margin:3px 0 20px}.introcopy{background:#fff0d8;color:#48293b;border:3px double #e7b85f;border-radius:20px;padding:20px;line-height:1.8;font-size:13px}.goldbtn{border:2px solid #ffe2a1;border-radius:16px;background:linear-gradient(#ffdc78,#e69b27);color:#42263a;font-weight:900;padding:15px;width:100%;box-shadow:0 5px #9e5c19;margin-top:14px}.ghostbtn{border:1px solid #d9b5ed;border-radius:14px;background:#321744;color:#ffe8c6;padding:12px;width:100%;margin-top:9px}
+.field{width:100%;min-height:110px;border:1px solid #d4b3d8;border-radius:13px;padding:12px;background:#fffaf2;color:#42263a;font:14px system-ui;margin-top:10px}
+.reportcard{background:#fff0d8;color:#43243a;border:3px double #e7b85f;border-radius:20px;padding:18px;margin:12px 0;line-height:1.7}.bar{height:9px;border-radius:8px;background:#e6d0b8;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a35ac4,#e9aa3a)}.tag{display:inline-block;background:#4c235e;color:#ffe6b6;padding:5px 9px;border-radius:99px;font-size:10px;margin:3px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes tilt{0%,100%{rotate:-.5deg}50%{rotate:.6deg}}@keyframes smoke{0%,100%{transform:scale(.92);opacity:.5}50%{transform:scale(1.12);opacity:1}}@keyframes bubble{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes twinkle{from{opacity:.3;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+@media(min-width:560px){.scene{height:auto;max-height:680px}.panel{padding:20px}.answer{min-height:58px;font-size:17px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="logo">Akiranator<small>～ アキラネーター ～</small></div><div class="sound"><button class="round" id="voiceBtn" aria-label="音声">🔊</button><button class="round" id="musicBtn" aria-label="音楽">♫</button></div></header>
+<section class="scene"><div class="moon">☾</div><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><div class="smoke"></div><div class="genie-wrap"><img class="genie" src="genie_animated.gif" alt="アキラネーターの魔人"></div><div class="speech" id="speech">ふむ……。仕事の本質を見せてもらおう。</div></section>
+<section class="panel" id="gamePanel"><div class="progressline"><i id="progress"></i></div><div class="qcount" id="counter">QUESTION 01</div><div class="question" id="question">あなたは仕事を自分から見つけて動く方ですか？</div><div class="context" id="context">正解はありません。普段の自分を思い出して答えてください。</div><div class="answers" id="answers"></div></section>
+<div class="bottomnote" id="bottomnote">A MAGICAL JOURNEY INTO YOUR WORK STYLE</div>
+<section class="screen" id="consent">
+ <div class="introtitle">Akiranator</div><div class="sub">THE DEEP WORK INVESTIGATION</div>
+ <div class="introcopy"><b>魔人と一緒に、自分の仕事スタイルを探ろう。</b><br>このゲームは、仕事の進め方・人との関わり方・忙しいときの行動を振り返り、強みと成長のヒントを見つける自己分析ツールです。<br><br><b>回答と共有について</b><br>回答はこの端末内だけで処理され、外部サーバーには送信されません。結果は本人が確認し、共有ボタンから自分の意思で育成担当者に渡します。答えたくない質問はスキップできます。回答に正解・不正解はありません。<br><br>性格や能力を断定する診断ではなく、回答に基づく振り返りです。利用は任意で、途中でやめても不利益はありません。</div>
+ <button class="goldbtn" id="agree">内容を理解して調査を始める</button><button class="ghostbtn" id="decline">今回は始めない</button>
+</section>
+<section class="screen hidden" id="followup"><div class="introtitle" style="font-size:34px">One more thing...</div><div class="sub">魔人からの追加質問</div><div class="introcopy"><b id="followTitle">もう少し詳しく聞かせてくれ。</b><div id="followPrompt" style="margin-top:8px"></div><textarea class="field" id="followText" placeholder="具体的な場面や理由を書いてください。書きたくない場合はスキップできます。"></textarea></div><button class="goldbtn" id="saveFollow">回答する</button><button class="ghostbtn" id="skipFollow">スキップする</button></section>
+<section class="screen hidden" id="result"><div class="introtitle" style="font-size:38px">THE REVELATION</div><div class="sub">魔人の分析結果</div><div class="reportcard" id="reportBody"></div><button class="goldbtn" id="share">レポートを共有する</button><button class="ghostbtn" id="copy">レポートをコピー</button><button class="ghostbtn" id="restart">最初から遊ぶ</button><p style="text-align:center;font-size:10px;color:#e4cde8">回答内容は端末内に保存されません。共有は本人が操作してください。</p></section>
+</main>
+<script>
+const choices=["はい","たぶんそう","どちらとも言えない","たぶん違う","いいえ"];
+const qs=[
+["主体性","仕事が一段落したとき、自分から次の仕事を探すことが多いですか？","手が空いたときの普段の行動を思い出して。","自分から動くとき、何を手がかりに次の仕事を決めていますか？"],
+["主体性","指示されていない仕事でも、必要だと思えば自分から取り組めますか？","店全体を見て判断する場面について。","自分で判断して動くことに不安を感じるのはどんなときですか？"],
+["主体性","自分の担当外でも、気づいたことを周囲に伝えたり手伝ったりしますか？","担当の境界を越える場面について。","手伝いたいと思っても動けないとき、何が気になりますか？"],
+["主体性","仕事のやり方に改善できそうな点があれば、自分から提案できますか？","小さな改善でも構いません。","提案するとき、誰の反応やどんなことが気になりますか？"],
+["主体性","次に何をすべきか分からないとき、自分で優先順位を考えられますか？","判断材料が少ない状況を想像して。","判断に迷ったとき、何があれば動きやすくなりますか？"],
+["自己表現","自分の希望や意見を、相手に遠慮せず伝えられますか？","相手が先輩や忙しそうな人の場合も含めて。","言いにくいと感じる理由は何に近いですか？"],
+["自己表現","納得できない指示や意見があったとき、理由を聞いたり自分の考えを伝えたりできますか？","反対すること自体ではなく、伝え方について。","言わずに受け入れた場合、後からどんな気持ちになりますか？"],
+["自己表現","仕事量が多くて難しいと感じたとき、早めに周囲へ伝えられますか？","限界になる前に伝えられるかを考えて。","伝えるのをためらうとしたら、何が理由ですか？"],
+["自己表現","本当は休みたい・手伝ってほしい・別の方法がいいと思ったとき、その気持ちを言葉にできますか？","小さな希望も含めて考えて。","本音を言いやすい相手には、どんな共通点がありますか？"],
+["自己表現","相手に合わせて、自分の意見を変えたり引っ込めたりすることがありますか？","協調と我慢の違いを考えて。","合わせることで、後から困った経験はありますか？"],
+["援助要請","自分だけでは難しい仕事を、周囲に助けてもらうよう頼めますか？","忙しい営業中を想像して。","頼むことに抵抗があるとしたら、その理由は何ですか？"],
+["援助要請","人に頼むより、自分でやった方が早いと思うことが多いですか？","任せる時間や説明する手間も含めて。","人に任せるとき、どんなことが不安になりますか？"],
+["援助要請","分からないことがあれば、早い段階で質問できますか？","分からないまま進めてしまうことはありますか？","質問をためらうのは、どんな相手・状況ですか？"],
+["援助要請","誰かに仕事をお願いした後、その人に任せて見守ることができますか？","途中で自分が引き取ってしまう場合も考えて。","任せきれないとき、何が気になりますか？"],
+["援助要請","自分が困っていることを、相手に具体的に説明できますか？","「大丈夫です」だけで済ませてしまうことは？","困っていることを言葉にする難しさはありますか？"],
+["責任感","自分のミスや不足に気づいたとき、すぐに報告できますか？","責められるかどうかではなく、報告行動について。","報告を遅らせたくなるとしたら、何が不安ですか？"],
+["責任感","自分が担当した仕事は、最後まで自分で責任を持ちたいと思いますか？","責任感と抱え込みの違いを考えて。","どこまでが自分の責任だと感じますか？"],
+["責任感","一度引き受けた仕事は、負担が大きくても断りにくいですか？","追加の依頼を受けたときについて。","断るときに一番気になることは何ですか？"],
+["責任感","自分の仕事に納得できるまで、細部を確認したくなりますか？","スピードとのバランスも含めて。","どんな状態なら『十分できた』と思えますか？"],
+["責任感","失敗したとき、必要以上に自分を責めてしまうことがありますか？","その後の切り替え方も考えて。","失敗した自分に、普段どんな言葉をかけていますか？"],
+["他者配慮","周囲の人の表情や声の変化に気づくことが多いですか？","相手の様子を見て行動を変えることはありますか？","周囲を気にしすぎて疲れることはありますか？"],
+["他者配慮","相手が忙しそうだと、自分の相談やお願いを後回しにしますか？","相手への配慮と自分の仕事の両立について。","相談を後回しにした結果、困ったことはありますか？"],
+["他者配慮","誰かのミスや遅れに気づいたとき、責めずに伝えることができますか？","伝え方を工夫する場面について。","注意や指摘をするとき、何が難しいですか？"],
+["他者配慮","チームの雰囲気が悪いと、自分の仕事にも影響しますか？","周囲の空気と自分の集中の関係について。","雰囲気に影響されるとき、どう立て直しますか？"],
+["他者配慮","自分の意見と周囲の意見が違うとき、両方を尊重しながら話せますか？","意見の違いがある場面を考えて。","意見が違う人と話すとき、何を大切にしていますか？"],
+["負荷対応","複数の仕事が同時に発生しても、落ち着いて優先順位をつけられますか？","ピークタイムを想像して。","忙しくなると、最初に難しくなることは何ですか？"],
+["負荷対応","忙しいときでも、周囲への声かけや報告を続けられますか？","作業に集中して声が少なくなることは？","余裕がなくなったとき、周囲にどうしてほしいですか？"],
+["負荷対応","予定外のことが起きても、気持ちを切り替えて対応できますか？","急な欠員やオーダー集中などを想像して。","予想外のことが起きたとき、何があると落ち着けますか？"],
+["負荷対応","焦りや不安を感じたとき、自分で気づいて対処できますか？","感情が仕事に出る前に気づけるか。","焦っているとき、自分にはどんな変化が出ますか？"],
+["負荷対応","忙しいとき、周りに頼るよりも一人で処理しようとすることがありますか？","自分の余裕が少ない場面について。","忙しいときに助けを求めるために、何が必要ですか？"],
+["成長","仕事で指摘を受けたとき、まず内容を受け止めて改善点を考えられますか？","指摘された直後と、その後の行動を分けて考えて。","納得しにくい指摘を受けたとき、どう対応しますか？"],
+["成長","自分の苦手な仕事を、避けずに練習しようと思えますか？","苦手なことに向き合うときについて。","苦手なことに取り組むために、どんなサポートが必要ですか？"],
+["成長","自分の成長を実感できると、さらに挑戦したくなりますか？","何が成長の実感につながるか考えて。","どんな言葉や経験がモチベーションになりますか？"],
+["成長","自分の課題を、具体的な行動に置き換えて考えられますか？","『頑張る』以外の行動目標を作れるか。","今、仕事で変えたい行動があるとしたら何ですか？"],
+["成長","周囲から期待される役割が変わったとき、前向きに挑戦できますか？","後輩指導やリーダー役などを想像して。","新しい役割に挑戦するとき、何が不安になりますか？"],
+["信頼","自分の弱みや苦手なことを、信頼できる人に話せますか？","仕事上の苦手や不安について。","どんな相手なら安心して話せますか？"],
+["信頼","周囲からの助言を、自分に合う形に取り入れられますか？","すべてをそのまま受け入れる必要はありません。","助言を受け入れやすい伝え方はどんなものですか？"],
+["信頼","自分が困っているとき、周囲は気づいて助けてくれると思いますか？","普段のチームの関係性を考えて。","助けを求めやすいチームに必要なことは何ですか？"],
+["信頼","自分ができる仕事を、他の人に教えたり任せたりすることに抵抗はありませんか？","自分の知識や経験を共有する場面について。","教えるとき、どんなことが難しいですか？"],
+["自己認識","自分の強みと苦手なことを、それぞれ具体的に説明できますか？","仕事上の行動や経験をもとに考えて。","自分では気づいていない強みがあるとしたら何だと思いますか？"]
+];
+let idx=0,answers=[],notes=[],currentFollow=null,completed=false,voiceOn=true,musicOn=false,ac=null,osc=null;
+const $=id=>document.getElementById(id);
+function show(id){["consent","followup","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("gamePanel").style.visibility=id==="consent"||id==="result"?"hidden":"visible";document.querySelector(".scene").style.visibility=id==="consent"||id==="result"?"hidden":"visible";document.querySelector(".top").style.visibility=id==="consent"||id==="result"?"hidden":"visible"}
+function say(t){if(!voiceOn||!window.speechSynthesis)return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.92;u.pitch=.78;speechSynthesis.speak(u)}catch(e){}}
+function sound(freq=660,dur=.09){try{let c=ac||(ac=new(window.AudioContext||window.webkitAudioContext)());let o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.055,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur)}catch(e){}}
+function toggleMusic(){musicOn=!musicOn;$("musicBtn").textContent=musicOn?"♫":"♪";if(musicOn){let c=ac||(ac=new(window.AudioContext||window.webkitAudioContext)());let notes=[196,246.94,293.66,246.94,174.61,220,261.63,220];let n=0;function tick(){if(!musicOn)return;let o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.value=notes[n++%notes.length];g.gain.setValueAtTime(.012,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.55);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.56);window.musicTimer=setTimeout(tick,620)}tick()}else clearTimeout(window.musicTimer)}
+function draw(){let q=qs[idx];$("counter").textContent=`QUESTION ${String(idx+1).padStart(2,"0")} / ${qs.length}`;$("progress").style.width=(idx/qs.length*100)+"%";$("question").textContent=q[1];$("context").textContent=q[2];$("speech").textContent=idx%6===0?"ほう……その考え方、興味深いな。":idx%4===0?"なるほど。もう少し本音を聞かせてもらおう。":"ふむ……正直に答えてくれ。";$("answers").innerHTML="";choices.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>answer(i);$("answers").appendChild(b)})}
+function answer(i){answers[idx]={dimension:qs[idx][0],question:qs[idx][1],choice:i,label:choices[i]};sound(520+i*75);$("speech").textContent=["ほう！","なるほど……","正直でよい。","そうか……","ふむ。"][i];let shouldFollow=(i===0||i===1||i===3||i===4)&&idx%2===0;if(shouldFollow){currentFollow=idx; $("followTitle").textContent="その答えの背景を、もう少し聞かせてくれ。";$("followPrompt").textContent=qs[idx][3];$("followText").value="";show("followup")}else next()}
+function saveNote(){let t=$("followText").value.trim();if(t)notes.push({question:qs[currentFollow][1],text:t});currentFollow=null;next()}
+function next(){if(idx<qs.length-1){idx++;draw();$("gamePanel").scrollIntoView({behavior:"smooth",block:"center"});if(voiceOn)say(qs[idx][1])}else finish()}
+function finish(){completed=true;let dims=[...new Set(qs.map(q=>q[0]))];let counts={};dims.forEach(d=>{let aa=answers.filter(a=>a&&a.dimension===d);let score=aa.length?Math.round(aa.reduce((s,a)=>s+(4-a.choice),0)/aa.length*25):50;counts[d]={score,n:aa.length}});let labels=Object.entries(counts).map(([d,v])=>{let text=v.score>=70?"本人はこの領域で自信を持ちやすい傾向が回答に表れています。":v.score>=45?"状況によって行動が変わる可能性があります。具体的な場面を確認すると理解が深まります。":"この領域では難しさを感じる回答が比較的多く見られました。本人が困る条件を一緒に確認しましょう。";return `<h3>${d}</h3><div>${v.score>=70?"回答上は比較的得意と感じている":v.score>=45?"状況によって変化する":"本人が難しさを感じやすい"}傾向</div><div class="bar"><i style="width:${v.score}%"></i></div><small>${text}</small>`}).join("");let weak=Object.entries(counts).sort((a,b)=>a[1].score-b[1].score).slice(0,3).map(x=>x[0]);let strengths=Object.entries(counts).sort((a,b)=>b[1].score-a[1].score).slice(0,3).map(x=>x[0]);let noteHtml=notes.length?notes.map(n=>`<p><b>${n.question}</b><br>${escapeHtml(n.text)}</p>`).join(""):"<p>追加コメントはありません。</p>";let answerSummary=answers.map((a,i)=>`${i+1}. [${a.dimension}] ${a.question}\n回答：${a.label}`).join("\n");let report=`AKIRANATOR WORK レポート\n回答数：${answers.length}/${qs.length}\n\n【回答傾向】\n${Object.entries(counts).map(([d,v])=>`${d}: ${v.score}/100（自己評価の目安）`).join("\n")}\n\n【強みとして振り返りたい領域】\n${strengths.join("・")}\n\n【一緒に確認したい領域】\n${weak.join("・")}\n\n【本人の自由記述】\n${notes.map(n=>n.question+"\n"+n.text).join("\n\n")}\n\n注意：数値は回答の選択傾向を見やすくした参考値であり、能力・性格の診断や他者との比較ではありません。本人との対話で確認してください。\n\n【全回答】\n${answerSummary}`;window.finalReport=report;$("reportBody").innerHTML=`<h2>魔人の見立て</h2><p>ここまで答えてくれて感謝する。これは君の回答から見えた傾向だ。決めつけではなく、これからの成長を考える材料として使ってくれ。</p><h3>強みとして振り返りたい領域</h3>${strengths.map(x=>`<span class="tag">${x}</span>`).join("")}<h3>一緒に確認したい領域</h3>${weak.map(x=>`<span class="tag">${x}</span>`).join("")}${labels}<h3>自由記述の振り返り</h3>${noteHtml}<hr><small>※この結果は本人の自己回答に基づく振り返りです。心理診断・能力評価・人事評価ではありません。育成面談では本人の認識を確認し、具体的な行動目標を一緒に決めてください。</small>`;$("progress").style.width="100%";$("speech").textContent="よく答えたな。お前の仕事の傾向が見えてきたぞ。";show("result");sound(880,.4)}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("agree").onclick=()=>{show("none");$("gamePanel").style.visibility="visible";document.querySelector(".scene").style.visibility="visible";document.querySelector(".top").style.visibility="visible";idx=0;answers=[];notes=[];draw();say("さあ、調査を始めよう。最初の質問だ。")};
+$("decline").onclick=()=>{ $("consent").innerHTML='<div class="introtitle">またいつでも</div><p style="text-align:center;color:#ffe8c6">準備ができたら、いつでも戻ってきてくれ。</p>'};
+$("saveFollow").onclick=saveNote;$("skipFollow").onclick=()=>{currentFollow=null;next()};
+$("voiceBtn").onclick=()=>{voiceOn=!voiceOn;$("voiceBtn").textContent=voiceOn?"🔊":"🔇";if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()};
+$("musicBtn").onclick=toggleMusic;
+$("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"AKIRANATOR WORK レポート",text:window.finalReport});else await navigator.clipboard.writeText(window.finalReport)}catch(e){}};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(window.finalReport);$("copy").textContent="コピーしました"}catch(e){alert("共有ボタンからコピーしてください")}};
+$("restart").onclick=()=>{idx=0;answers=[];notes=[];completed=false;show("none");$("gamePanel").style.visibility="visible";document.querySelector(".scene").style.visibility="visible";document.querySelector(".top").style.visibility="visible";draw()};
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
